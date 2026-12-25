@@ -676,10 +676,17 @@ impl ThermalApp {
                 .height(235.0)
                 .x_axis_label("Time (s)")
                 .y_axis_label("°C  /  W")
-                .include_y(15.0)
-                .include_y(102.0)
+                .default_y_bounds(0.0, 105.0)
+                .include_y(0.0)
+                .include_y(105.0)
+                .auto_bounds([true, true])
+                .allow_drag(false)
+                .allow_zoom(false)
+                .allow_scroll(false)
+                .allow_boxed_zoom(false)
                 .show_grid([true, true])
                 .show(ui, |plot_ui| {
+                    plot_ui.set_plot_bounds_y(0.0..=105.0);
                     plot_ui.hline(
                         HLine::new("Target", profile.target_hotspot_c)
                             .color(ACCENT_RED.gamma_multiply(0.55))
