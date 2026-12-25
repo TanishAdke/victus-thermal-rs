@@ -1,0 +1,10 @@
+/target
+/logs
+config.toml
+*.log
+*.pdb
+
+# Third-party / compiled runtime binaries are kept out of git (see vendor/README.md)
+/vendor/*.dll
+/vendor/*.sys
+/vendor/*.exe

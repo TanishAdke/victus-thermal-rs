@@ -1,0 +1,37 @@
+[package]
+name = "thermal-controller-rs"
+version = "0.1.0"
+edition = "2024"
+description = "Lightweight HP Victus thermal controller with ADLX telemetry, direct RyzenAdj FFI, and native powrprof CPPC fallback."
+
+[dependencies]
+eframe = { version = "0.38", default-features = false, features = ["accesskit", "clipboard", "default_fonts", "glow", "system_fonts"] }
+egui = "0.38"
+egui_plot = "0.39"
+tray-icon = "0.29"
+muda = "0.22"
+libloading = "0.9"
+crossbeam-channel = "0.5"
+serde = { version = "1.0", features = ["derive"] }
+toml = "1.2"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["fmt", "env-filter"] }
+tracing-appender = "0.2"
+windows = { version = "0.101", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_System_Power",
+    "Win32_System_Registry",
+    "Win32_System_Threading",
+    "Win32_System_Console",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[build-dependencies]
+winresource = "0.1"
+
+[profile.release]
+opt-level = "s"
+lto = "thin"
+codegen-units = 1
+strip = true
