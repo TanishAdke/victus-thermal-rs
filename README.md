@@ -6,6 +6,8 @@ A small Windows desktop app in Rust that keeps HP Victus (AMD SmartShift) laptop
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-0078D6?logo=windows)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
+![HP Victus Thermal Controller dashboard](docs/dashboard.png)
+
 This is a ground-up rewrite of my earlier C#/WPF version ([ADLX-Thermal-control](https://github.com/TanishAdke/ADLX-Thermal-control)). The original spawned `ryzenadj.exe` and multiple `powercfg.exe` processes on every timer tick; this version calls `libryzenadj.dll`, `ThermalInterop.dll`, and Windows' `powrprof.dll` directly in-process from a background worker thread.
 
 On my HP Victus under DX12 load, hotspot temps dropped from **99°C (33 FPS)** to **~81°C (locked 60 FPS)** without hitting manual OEM tuning locks.
