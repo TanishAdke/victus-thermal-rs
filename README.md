@@ -10,6 +10,10 @@ This is a ground-up rewrite of my earlier C#/WPF version ([ADLX-Thermal-control]
 
 On my HP Victus under DX12 load, hotspot temps dropped from **99°C (33 FPS)** to **~81°C (locked 60 FPS)** without hitting manual OEM tuning locks.
 
+| Before (Stock / Uncapped — 99°C, 33 FPS) | After (Active SMU — 81°C, 60 FPS) |
+| :---: | :---: |
+| ![Before: 99C GPU hotspot and 33 FPS](docs/before.jpg) | ![After: 81C GPU hotspot and 60 FPS](docs/after.jpg) |
+
 ---
 
 ## How it works
